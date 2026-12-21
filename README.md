@@ -24,7 +24,7 @@ Reliability Evidence
 
 Industrial Robot Digital Twin. Control Validation. Software Integration.
 
-Employment-ready MVP baseline은 P-011 FINAL PASS `cd39c3c237a504c2ee56fbe40a94cb1fed4d9ab7`이다. P-012 RL/Imitation과 P-013 Domain Randomization은 시작하지 않았다. Power PMAC Simulator extension은 P-016~P-023이며, Employment MVP의 ExecutionGate 경로는 `VirtualPmacController`에 남아 있다.
+MVP baseline은 P-011 FINAL PASS `cd39c3c237a504c2ee56fbe40a94cb1fed4d9ab7`이다. P-012 RL/Imitation과 P-013 Domain Randomization은 시작하지 않았다. Power PMAC Simulator extension은 P-016~P-023이며, MVP의 ExecutionGate 경로는 `VirtualPmacController`에 남아 있다.
 
 ## 30초
 
@@ -76,7 +76,7 @@ Did the system converge?
 
 ## System Architecture
 
-정본 계약은 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)다. 이 README의 그림은 그 계약을 바꾸지 않는 면접용 요약이다. 구현된 범위는 [`docs/PORTFOLIO_ARCHITECTURE.md`](docs/PORTFOLIO_ARCHITECTURE.md)에 따로 적었다.
+정본 계약은 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)다. 이 README의 그림은 그 계약을 바꾸지 않는 요약이다. 구현된 범위는 [`docs/PORTFOLIO_ARCHITECTURE.md`](docs/PORTFOLIO_ARCHITECTURE.md)에 따로 적었다.
 
 ```text
                  RoboTwin Control Lab
@@ -119,7 +119,7 @@ Did the system converge?
                               └─────────────┘
 ```
 
-Employment MVP에서 실행에 연결된 motion backend는 `VirtualPmacController`다. ROS 2 Adapter는 그 controller로의 transport다. Unity와 Isaac Sim은 같은 nominal UR10e를 독립적으로 검증하는 simulator이며, controller backend가 아니다. `PowerPmacControllerAdapter`는 Official Simulator backend다. `ExecutionGate`는 이 adapter를 호출하지 않고, `execute_command`도 PMAC motor command를 보내지 않는다.
+MVP에서 실행에 연결된 motion backend는 `VirtualPmacController`다. ROS 2 Adapter는 그 controller로의 transport다. Unity와 Isaac Sim은 같은 nominal UR10e를 독립적으로 검증하는 simulator이며, controller backend가 아니다. `PowerPmacControllerAdapter`는 Official Simulator backend다. `ExecutionGate`는 이 adapter를 호출하지 않고, `execute_command`도 PMAC motor command를 보내지 않는다.
 
 ```mermaid
 flowchart TD
@@ -351,7 +351,7 @@ P-016 `decision.md`의 당시 문장은 CONDITIONAL GO다. 통신이 아직 측�
 
 ### Robotics Software Integration
 
-서로 다른 controller backend를 공통 abstraction 뒤에 두었다. Employment 실행 경로는 `VirtualPmacController`이고, Official Simulator 경로는 `PowerPmacControllerAdapter`다.
+서로 다른 controller backend를 공통 abstraction 뒤에 두었다. MVP 실행 경로는 `VirtualPmacController`이고, Official Simulator 경로는 `PowerPmacControllerAdapter`다.
 
 ### Controller Integration
 
@@ -466,7 +466,7 @@ USD
 - workcell / robot scene representation
 ```
 
-Employment MVP motion backend는 `VirtualPmacController`다. 문서의 표현은 PMAC-compatible controller semantics, `PROJECT VIRTUAL CONTROLLER`, `NOT VERIFIED AGAINST REAL POWER PMAC`다. Official Power PMAC Simulator adapter는 그와 별도인 controller test domain이다. Real Power PMAC hardware controller는 구현하지 않았다.
+MVP motion backend는 `VirtualPmacController`다. 문서의 표현은 PMAC-compatible controller semantics, `PROJECT VIRTUAL CONTROLLER`, `NOT VERIFIED AGAINST REAL POWER PMAC`다. Official Power PMAC Simulator adapter는 그와 별도인 controller test domain이다. Real Power PMAC hardware controller는 구현하지 않았다.
 
 ## Evidence
 
@@ -494,7 +494,7 @@ P-000 요구사항과 구조 계약은 [`docs/REQUIREMENTS.md`](docs/REQUIREMENT
 - [`evidence/P-010`](evidence/P-010)
 - [`evidence/P-011`](evidence/P-011)
 
-면접 직전 요약은 [`docs/PORTFOLIO_BRIEF.md`](docs/PORTFOLIO_BRIEF.md)다. Power PMAC 상세는 [`docs/power-pmac-validation.md`](docs/power-pmac-validation.md), 이력서 문장은 [`docs/resume-bullets.md`](docs/resume-bullets.md), 면접 설명은 [`docs/interview-notes.md`](docs/interview-notes.md)다.
+짧은 요약은 [`docs/PORTFOLIO_BRIEF.md`](docs/PORTFOLIO_BRIEF.md)다. Power PMAC 상세는 [`docs/power-pmac-validation.md`](docs/power-pmac-validation.md)다.
 
 이 저장소가 보여주는 작업은 Robot Software Architecture, Controller Abstraction, Kinematics, Simulation Integration, ROS 2 Integration, Pre-Execution Validation, Failure Investigation, Reliability Engineering이다.
 

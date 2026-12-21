@@ -35,7 +35,7 @@ live fault injection
 `robot_joint_mapping = NOT_DEFINED`
 `unit_conversion = NOT_DEFINED`
 
-Employment MVP의 ExecutionGate는 `VirtualPmacController`를 호출한다. `PowerPmacControllerAdapter.execute_command`는 PMAC motor command를 보내지 않는다.
+MVP의 ExecutionGate는 `VirtualPmacController`를 호출한다. `PowerPmacControllerAdapter.execute_command`는 PMAC motor command를 보내지 않는다.
 
 ## Architecture
 
@@ -101,7 +101,7 @@ P-017은 Mac client에서 Official Simulator의 `gpascii`까지 command round-tr
 
 ## Adapter
 
-`PowerPmacControllerAdapter`는 SSH / `gpascii` transport 뒤에 있다. PMAC syntax와 state 해석은 adapter와 transport 안에 둔다. Core `IRobotController` enum, ExecutionGate, Pre-Execution Validator, Employment MVP는 이 backend에 맞춰 바꾸지 않았다.
+`PowerPmacControllerAdapter`는 SSH / `gpascii` transport 뒤에 있다. PMAC syntax와 state 해석은 adapter와 transport 안에 둔다. Core `IRobotController` enum, ExecutionGate, Pre-Execution Validator, MVP는 이 backend에 맞춰 바꾸지 않았다.
 
 ## Motor Motion
 

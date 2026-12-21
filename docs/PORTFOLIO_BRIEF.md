@@ -1,6 +1,6 @@
 # RoboTwin Control Lab
 
-면접 직전 2~3분 복습용이다. 숫자의 원값은 README와 `evidence/`에 있다. 이 문서는 요구사항과 architecture 계약을 개정하지 않는다.
+2~3분 안에 읽는 프로젝트 요약이다. 숫자의 원값은 README와 `evidence/`에 있다. 이 문서는 요구사항과 architecture 계약을 개정하지 않는다.
 
 ## 20-second introduction
 
@@ -28,7 +28,7 @@ Did the system converge?
 
 `RobotCommand` → Pre-Execution Validator → `REJECT` 또는 `SAFE_TO_ATTEMPT` → Controller Abstraction → Target / Actual → Digital Twin Monitor → Operator HMI.
 
-Employment MVP motion backend는 `VirtualPmacController`다. ROS 2 Adapter는 그 controller로의 transport다. `PowerPmacControllerAdapter`는 Official Power PMAC Simulator backend이며 ExecutionGate가 호출하지 않는다. Unity와 Isaac Sim은 같은 nominal UR10e의 독립 검증이며 controller backend가 아니다. 정본은 `docs/ARCHITECTURE.md`, 구현 범위는 `docs/PORTFOLIO_ARCHITECTURE.md`다.
+MVP motion backend는 `VirtualPmacController`다. ROS 2 Adapter는 그 controller로의 transport다. `PowerPmacControllerAdapter`는 Official Power PMAC Simulator backend이며 ExecutionGate가 호출하지 않는다. Unity와 Isaac Sim은 같은 nominal UR10e의 독립 검증이며 controller backend가 아니다. 정본은 `docs/ARCHITECTURE.md`, 구현 범위는 `docs/PORTFOLIO_ARCHITECTURE.md`다.
 
 Golden Reference는 official nominal UR10e, commit `7ce98d8c3512b9d0239da93b75de68ea64f61bd6`이다.
 
@@ -38,7 +38,7 @@ Golden Reference는 official nominal UR10e, commit `7ce98d8c3512b9d0239da93b75de
 2. Collision command `E-fixed-1`은 100/100 `REJECT`. Unsafe submission은 0이다.
 3. 500-cycle deterministic project workload는 500/500 correct다. Fault recovery는 primary 500과 별도로 10/10이다.
 
-함께 말할 수 있는 transport 수치는 ROS 2 P95 `1.0901190034928732 ms`다. Project test transport latency이며 hard real-time latency가 아니다.
+함께 제시하는 transport 수치는 ROS 2 P95 `1.0901190034928732 ms`다. Project test transport latency이며 hard real-time latency가 아니다.
 
 Power PMAC Simulator extension의 별도 수치는 Motor[1] 100/100 motion, reconnect 5/5, false submission 0, tracking error `0 PMAC motor unit`이다. P-023 regression baseline은 `197 passed in 54.94s`다. 상세는 `docs/power-pmac-validation.md`다.
 
@@ -91,7 +91,7 @@ not field reliability or MTBF evidence
 
 NOT VERIFIED AGAINST REAL POWER PMAC.
 
-## Likely interview questions
+## 자주 묻는 질문
 
 **REJECT를 없애기 위해 tolerance를 바꿨는가.** 바꾸지 않았다. FIX1의 validator defect는 NO다. FIX2는 acceptance만 고쳤다.
 
@@ -101,6 +101,6 @@ NOT VERIFIED AGAINST REAL POWER PMAC.
 
 **SAFE_TO_ATTEMPT는 안전 인증인가.** 아니다. 실행 전 검사 통과이며, 체결 성공이 아니다.
 
-**Power PMAC hardware를 검증했는가.** 아니다. Official Power PMAC Simulator의 software virtual Motor[1]을 검증했다. Real hardware, encoder, EtherCAT, industrial reliability는 검증하지 않았다. ACK는 completion이 아니다. 설명은 `docs/interview-notes.md`다.
+**Power PMAC hardware를 검증했는가.** 아니다. Official Power PMAC Simulator의 software virtual Motor[1]을 검증했다. Real hardware, encoder, EtherCAT, industrial reliability는 검증하지 않았다. ACK는 completion이 아니다. 상세는 `docs/power-pmac-validation.md`다.
 
 **Target과 Actual은 왜 다른가.** 승인된 이동 중 controller target과 actual joint를 따로 기록한다. 거절된 명령은 tracking을 시작하지 않는다. Fault는 `COMPLETED`와 `SETTLED`로 표시하지 않는다.
