@@ -1,6 +1,6 @@
 # Portfolio Architecture
 
-이 문서는 면접용 요약이다. `docs/ARCHITECTURE.md`의 문장과 번호를 바꾸지 않는다. 계약과 구현 범위가 다르면, 계약은 그대로 두고 구현된 것만 말한다.
+이 문서는 구현 범위 요약이다. `docs/ARCHITECTURE.md`의 문장과 번호를 바꾸지 않는다. 계약과 구현 범위가 다르면, 계약은 그대로 두고 구현된 것만 말한다.
 
 ## Frozen contract
 
@@ -27,7 +27,7 @@ digital_twin.monitor.DigitalTwinMonitor
 hmi.view_model
 ```
 
-`IRobotController`는 `controller/virtual_pmac.py`의 Protocol이다. Employment MVP의 실행 motion backend는 `VirtualPmacController`다. `ExecutionGate`는 `submit`과 `trace`를 호출하고, `PowerPmacControllerAdapter`를 호출하지 않는다.
+`IRobotController`는 `controller/virtual_pmac.py`의 Protocol이다. MVP의 실행 motion backend는 `VirtualPmacController`다. `ExecutionGate`는 `submit`과 `trace`를 호출하고, `PowerPmacControllerAdapter`를 호출하지 않는다.
 
 `ros2_adapter.Ros2ControllerAdapter`는 ROS 2 Jazzy transport다. Canonical command를 받아 같은 virtual controller로 전달하고 target과 actual을 분리해 publish한다. 별도의 실물 모터 backend가 아니다.
 

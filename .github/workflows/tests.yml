@@ -1,0 +1,21 @@
+# 시뮬레이터·ROS 2·GPU 없이 돌 수 있는 회귀 테스트만 실행한다.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pytest numpy pyyaml fastapi httpx pydantic
+      - run: python -m pytest -q
